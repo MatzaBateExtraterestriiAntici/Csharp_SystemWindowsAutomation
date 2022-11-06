@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31911.196
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PowerShellScriptsAppAutomation", "PowerShellScriptsAppAutomation.csproj", "{6047555D-5602-4257-B2E4-35ADDD78C3FB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6047555D-5602-4257-B2E4-35ADDD78C3FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6047555D-5602-4257-B2E4-35ADDD78C3FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6047555D-5602-4257-B2E4-35ADDD78C3FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6047555D-5602-4257-B2E4-35ADDD78C3FB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B446EFB9-568B-4C85-A921-60AB1FF29AF1}
+	EndGlobalSection
+EndGlobal
