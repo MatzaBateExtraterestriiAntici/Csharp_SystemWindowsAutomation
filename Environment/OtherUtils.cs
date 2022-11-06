@@ -71,25 +71,5 @@ namespace PowerShellScriptsAppAutomation.Environment
             }
             return listToReturn;
         }
-
-        /// <summary>
-        /// Close all other processes (if any are still running) for the following types: Chrome.
-        /// </summary>
-        public static void PerformCleanUpActivitiesOnTheMachine()
-        {
-            foreach (Process ProcessToClose in Process.GetProcesses())
-            {
-                if (ProcessToClose.ProcessName == "chrome")
-                {
-                    ReturnLoggerSession(false).Debug("Process (to be closed): {0}  ID: {1}", ProcessToClose.ProcessName, ProcessToClose.Id);
-                    try
-                    {
-                        ProcessToClose.Kill();
-                        ProcessToClose.WaitForExit(1000);
-                    }
-                    catch { }
-                }
-            }
-        }
     }
 }
