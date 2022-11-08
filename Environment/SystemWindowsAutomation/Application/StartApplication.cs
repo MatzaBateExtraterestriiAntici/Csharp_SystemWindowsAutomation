@@ -3,10 +3,10 @@ using System.Diagnostics;
 using System.Windows.Automation;
 using static PowerShellScriptsAppAutomation.Environment.Config;
 using static PowerShellScriptsAppAutomation.Environment.Logger.LoggerUtils;
-using static PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation.MainWindow;
+using static PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation.Application.MainWindow;
 using PowerShellScriptsAppAutomation.Environment.Logger;
 
-namespace PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation
+namespace PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation.Application
 {
     /// <summary>
     /// Class for starting the application

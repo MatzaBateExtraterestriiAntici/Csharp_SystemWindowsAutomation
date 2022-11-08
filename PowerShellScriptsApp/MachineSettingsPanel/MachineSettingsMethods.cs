@@ -26,13 +26,13 @@ namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.MachineSettingsPan
             this.parent = window;
         }
 
+        #region Date/Time methods
+
         /// <summary>
-        /// Verify the Date/Time of the system
+        /// Click the 'DateTime' button
         /// </summary>
-        public void VerifyDateTimeOfSystem()
+        public void DateTimeButtonClick()
         {
-            // Assert that the parent Automation Element of the window exists
-            Assert.That(parent != null);
             // Find the button to get the date/time AutomationElement
             AutomationElement buttonGetDateTime = new FindElements().ReturnACertainElementUsingACertainCondition(
                 parent,
@@ -42,6 +42,15 @@ namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.MachineSettingsPan
                     msRepo.ButtonGetDateTime["AutomationID"],
                     PropertyConditionFlags.IgnoreCase)
                 );
+            // Perform a left click on the button
+            new ClickInvoke().LeftClick(buttonGetDateTime);
+        }
+
+        /// <summary>
+        /// Wait until the 'DateTime' result text box has a value
+        /// </summary>
+        public void DateTimeTextBoxWaitUntilTheElementHasAValue()
+        {
             // Find the AutomationElement of the text box for the result of searching the date/time
             AutomationElement textBoxGetDateTime = new FindElements().ReturnACertainElementUsingACertainCondition(
                 parent,
@@ -51,25 +60,33 @@ namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.MachineSettingsPan
                     msRepo.TextBoxGetDateTimeResult["AutomationID"],
                     PropertyConditionFlags.IgnoreCase)
                 );
-            // Perform a left click on the button
-            new ClickInvoke().LeftClick(buttonGetDateTime);
             // Wait until the text box has a value
             new WaitForElements().WaitUntilTheElementHasAValue(textBoxGetDateTime);
+        }
+
+        /// <summary>
+        /// Verify the value in the 'DateTime' result text box
+        /// </summary>
+        /// <param name="subStringsList"> List of string to verify exist in the result </param>
+        public void DateTimeTextBoxVerifyValues(List<string> subStringsList)
+        {
+            // Find the AutomationElement of the text box for the result of searching the date/time
+            AutomationElement textBoxGetDateTime = new FindElements().ReturnACertainElementUsingACertainCondition(
+                parent,
+                TreeScope.Descendants,
+                new PropertyCondition(
+                    AutomationElement.AutomationIdProperty,
+                    msRepo.TextBoxGetDateTimeResult["AutomationID"],
+                    PropertyConditionFlags.IgnoreCase)
+                );
+
             // Create a string with the date
             string date = DateTime.Now.Date.ToLongDateString();
-            // Create a list of string to be verified
-            List<string> subStrings = new List<string>() { 
-                "Id                         : Pacific Standard Time",
-                "DisplayName                : (UTC-08:00) Pacific Time (US & Canada)",
-                "StandardName               : Pacific Standard Time",
-                "DaylightName               : Pacific Daylight Time",
-                "BaseUtcOffset              : -08:00:00",
-                "SupportsDaylightSavingTime : True"
-            };
+           
             // Add the date string to the list
-            subStrings.Add(date);
+            subStringsList.Add(date);
             // Foreach string in the List perform the required actions
-            foreach (string subString in subStrings)
+            foreach (string subString in subStringsList)
             {
                 // Validate that the string contains the expected sub-string value
                 CustomAssertIsTrue(
@@ -81,12 +98,29 @@ namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.MachineSettingsPan
         }
 
         /// <summary>
-        /// Verify the ocuppied resources of the system
+        /// Verify the Date/Time of the system
         /// </summary>
-        public void VerifyOccupiedResourcesOfSystem()
+        public void VerifyDateTimeOfSystem(List<string> subStringsList)
         {
             // Assert that the parent Automation Element of the window exists
             Assert.That(parent != null);
+            // Click on the get date/time button
+            DateTimeButtonClick();
+            // Wait until the result text box has a value
+            DateTimeTextBoxWaitUntilTheElementHasAValue();
+            // Verify that the result has the expected substring elements
+            DateTimeTextBoxVerifyValues(subStringsList);
+        }
+
+        #endregion Date/Time methods
+
+        #region Occupied Resources methods
+
+        /// <summary>
+        /// Click the 'Occupied Resources' button
+        /// </summary>
+        public void OccupiedResourcesButtonClick()
+        {
             // Find the button to get the occupied resources AutomationElement
             AutomationElement buttonGetOccupiedResources = new FindElements().ReturnACertainElementUsingACertainCondition(
                 parent,
@@ -96,6 +130,15 @@ namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.MachineSettingsPan
                     msRepo.ButtonGeOccupiedResources["AutomationID"],
                     PropertyConditionFlags.IgnoreCase)
                 );
+            // Perform a left click on the button
+            new ClickInvoke().LeftClick(buttonGetOccupiedResources);
+        }
+
+        /// <summary>
+        /// Wait until the 'Occupied Resources' result text box has a value
+        /// </summary>
+        public void OccupiedResourcesTextBoxWaitUntilTheElementHasAValue()
+        {
             // Find the AutomationElement of the text box for the result of the occupied resources
             AutomationElement textBoxGetOccupiedResources = new FindElements().ReturnACertainElementUsingACertainCondition(
                 parent,
@@ -105,10 +148,25 @@ namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.MachineSettingsPan
                     msRepo.TextBoxGetOccupiedResourcesResult["AutomationID"],
                     PropertyConditionFlags.IgnoreCase)
                 );
-            // Perform a left click on the button
-            new ClickInvoke().LeftClick(buttonGetOccupiedResources);
             // Wait until the text box has a value
             new WaitForElements().WaitUntilTheElementHasAValue(textBoxGetOccupiedResources);
+        }
+
+        /// <summary>
+        /// Verify the value in the 'Occupied Resources' result text box
+        /// </summary>
+        /// <param name="regexStringToVerify"> Regex expression to verify the result against </param>
+        public void OccupiedResourcesTextBoxVerifyValues(string regexStringToVerify)
+        {
+            // Find the AutomationElement of the text box for the result of the occupied resources
+            AutomationElement textBoxGetOccupiedResources = new FindElements().ReturnACertainElementUsingACertainCondition(
+                parent,
+                TreeScope.Descendants,
+                new PropertyCondition(
+                    AutomationElement.AutomationIdProperty,
+                    msRepo.TextBoxGetOccupiedResourcesResult["AutomationID"],
+                    PropertyConditionFlags.IgnoreCase)
+                );
             // Create a string with the date 
             string date = DateTime.Now.Date.ToString("dd - MM - yyyy");
             // Validate that the string contains the proper sub-string value
@@ -117,12 +175,88 @@ namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.MachineSettingsPan
                 string.Format("The found string contain the expected sub-string '{0}'!", date),
                 false
             );
-            // Create the regex expression to be searched for
-            var regex = @"CPU usage [0-9]{2}.[0-9]{2} % █ RAM usage: [0-9]{2}.[0-9]{2} %";
             // Validate that the string contains the regex expression
             CustomAssertIsTrue(
-                Regex.Match(GetText.ReturnFoundValue(textBoxGetOccupiedResources), regex, RegexOptions.IgnoreCase).Success,
-                string.Format("The found string matches the regex expression '{0}'!", regex),
+                Regex.Match(GetText.ReturnFoundValue(textBoxGetOccupiedResources), regexStringToVerify, RegexOptions.IgnoreCase).Success,
+                string.Format("The found string matches the regex expression '{0}'!", regexStringToVerify),
+                true
+            );
+        }
+
+        /// <summary>
+        /// Verify the ocuppied resources of the system
+        /// </summary>
+        public void VerifyOccupiedResourcesOfSystem()
+        {
+            // Assert that the parent Automation Element of the window exists
+            Assert.That(parent != null);
+            // Click on the get occupied resources button
+            OccupiedResourcesButtonClick();
+            // Wait until the result text box has a value
+            OccupiedResourcesTextBoxWaitUntilTheElementHasAValue();
+            // Verify that the result has the expected string elements
+            OccupiedResourcesTextBoxVerifyValues(@"CPU usage [0-9]{2}.[0-9]{2} % █ RAM usage: [0-9]{2}.[0-9]{2} %");
+        }
+
+        #endregion Occupied Resources methods
+
+        #region Free Resources methods
+
+        /// <summary>
+        /// Click the 'Free Disk Resources' button
+        /// </summary>
+        public void FreeDiskResourcesButtonClick()
+        {
+            // Find the button to get the free space AutomationElement
+            AutomationElement buttonGetFreeResources = new FindElements().ReturnACertainElementUsingACertainCondition(
+                parent,
+                TreeScope.Descendants,
+                new PropertyCondition(
+                    AutomationElement.AutomationIdProperty,
+                    msRepo.ButtonGetDiskSpace["AutomationID"],
+                    PropertyConditionFlags.IgnoreCase)
+                );
+            // Perform a left click on the button
+            new ClickInvoke().LeftClick(buttonGetFreeResources);
+        }
+
+        /// <summary>
+        /// Wait until the 'Free Disk Resources' result text box has a value
+        /// </summary>
+        public void FreeDiskResourcesTextBoxWaitUntilTheElementHasAValue()
+        {
+            // Find the text box for the result of the free resources
+            AutomationElement textBoxGetFreeResources = new FindElements().ReturnACertainElementUsingACertainCondition(
+                parent,
+                TreeScope.Descendants,
+                new PropertyCondition(
+                    AutomationElement.AutomationIdProperty,
+                    msRepo.TextBoxGetDiskSpaceResult["AutomationID"],
+                    PropertyConditionFlags.IgnoreCase)
+                );
+            // Wait until the text box has a value
+            new WaitForElements().WaitUntilTheElementHasAValue(textBoxGetFreeResources);
+        }
+
+        /// <summary>
+        /// Verify the value in the 'Free Disk Resources' result text box
+        /// </summary>
+        /// <param name="regexStringToVerify"> Regex expression to verify the result against </param>
+        public void FreeDiskResourcesTextBoxVerifyValues(string regexStringToVerify)
+        {
+            // Find the text box for the result of the free resources
+            AutomationElement textBoxGetFreeResources = new FindElements().ReturnACertainElementUsingACertainCondition(
+                parent,
+                TreeScope.Descendants,
+                new PropertyCondition(
+                    AutomationElement.AutomationIdProperty,
+                    msRepo.TextBoxGetDiskSpaceResult["AutomationID"],
+                    PropertyConditionFlags.IgnoreCase)
+                );
+            // Validate that the string contains the regex expression
+            CustomAssertIsTrue(
+                Regex.Match(GetText.ReturnFoundValue(textBoxGetFreeResources), regexStringToVerify, RegexOptions.IgnoreCase).Success,
+                string.Format("The found string matches the regex expression '{0}'!", regexStringToVerify),
                 true
             );
         }
@@ -134,34 +268,33 @@ namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.MachineSettingsPan
         {
             // Assert that the parent Automation Element of the window exists
             Assert.That(parent != null);
-            // Find the button to get the free space AutomationElement
-            AutomationElement buttonGetFreeResources = new FindElements().ReturnACertainElementUsingACertainCondition(
+            // Click on the get occupied resources button
+            FreeDiskResourcesButtonClick();
+            // Wait until the result text box has a value
+            FreeDiskResourcesTextBoxWaitUntilTheElementHasAValue();
+            // Verify that the result has the expected string elements
+            FreeDiskResourcesTextBoxVerifyValues(@"C: █ OCCUPIED SPACE - [0-9]{2}.[0-9]{3} \(in GBs\) █ FREE SPACE - [0-9]{2}.[0-9]{3} \(in GBs\)");
+        }
+
+        #endregion Free Resources methods
+
+        public void EnsureButtonHavingACertainDescriptionTextExists(string descriptionToVerify)
+        {
+            // Find the button having the desired description text
+            AutomationElement button = new FindElements().ReturnACertainElementUsingACertainCondition(
                 parent,
                 TreeScope.Descendants,
                 new PropertyCondition(
-                    AutomationElement.AutomationIdProperty,
-                    msRepo.ButtonGetDiskSpace["AutomationID"],
+                    AutomationElement.HelpTextProperty,
+                    descriptionToVerify,
                     PropertyConditionFlags.IgnoreCase)
                 );
-            // Find the text box for the result of the free resources
-            AutomationElement textBoxGetFreeResources = new FindElements().ReturnACertainElementUsingACertainCondition(
-                parent,
-                TreeScope.Descendants,
-                new PropertyCondition(
-                    AutomationElement.AutomationIdProperty,
-                    msRepo.TextBoxGetDiskSpaceResult["AutomationID"],
-                    PropertyConditionFlags.IgnoreCase)
-                );
-            // Perform a left click on the button
-            new ClickInvoke().LeftClick(buttonGetFreeResources);
-            // Wait until the text box has a value
-            new WaitForElements().WaitUntilTheElementHasAValue(textBoxGetFreeResources);
-            // Create the regex expression to be searched for
-            var regex = @"C: █ OCCUPIED SPACE - [0-9]{2}.[0-9]{3} \(in GBs\) █ FREE SPACE - [0-9]{2}.[0-9]{3} \(in GBs\)";
+            // Verify that the button exists
+            bool exists = button != null;
             // Validate that the string contains the regex expression
             CustomAssertIsTrue(
-                Regex.Match(GetText.ReturnFoundValue(textBoxGetFreeResources), regex, RegexOptions.IgnoreCase).Success,
-                string.Format("The found string matches the regex expression '{0}'!", regex),
+                exists,
+                string.Format("The button having the description text '{0}' exists '{1}'!", descriptionToVerify, exists),
                 true
             );
         }

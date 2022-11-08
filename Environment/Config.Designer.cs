@@ -106,7 +106,7 @@ namespace PowerShellScriptsAppAutomation.Environment {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to C:\cSharpTests\PowerShellScriptsApp\PowerShellScriptsApp\bin\Debug\.
+        ///   Looks up a localized string similar to C:\Program Files\AdrianDTesting\.
         /// </summary>
         internal static string _PathOfTheExeFile {
             get {

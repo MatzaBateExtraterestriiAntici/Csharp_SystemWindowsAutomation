@@ -4,8 +4,9 @@ using static PowerShellScriptsAppAutomation.Environment.Logger.LoggerUtils;
 using PowerShellScriptsAppAutomation.PowerShellScriptsApp.GeneralControlsPanel;
 using static PowerShellScriptsAppAutomation.Environment.Logger.LoggerUtilsOthers;
 using static PowerShellScriptsAppAutomation.Environment.ScreenshotVideoCapture.VideoCapture;
-using static PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation.StartApplication;
+using static PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation.Application.StartApplication;
 using static PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation.Application.CloseApplication;
+using System.Collections.Generic;
 
 namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.MachineSettingsPanel
 {
@@ -37,9 +38,20 @@ namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.MachineSettingsPan
         {
             ReturnLoggerSession(false).Debug(testName);
 
-            var ms = new MachineSettingsMethods(window);
+            var machineSettings = new MachineSettingsMethods(window);
             var generalControls = new GeneralControlsMethods(window);
-            ms.VerifyDateTimeOfSystem();
+
+            // Create a list of string to be verified
+            List<string> subStringsList = new List<string>() {
+                "Id                         : Pacific Standard Time",
+                "DisplayName                : (UTC-08:00) Pacific Time (US & Canada)",
+                "StandardName               : Pacific Standard Time",
+                "DaylightName               : Pacific Daylight Time",
+                "BaseUtcOffset              : -08:00:00",
+                "SupportsDaylightSavingTime : True"
+            };
+            machineSettings.VerifyDateTimeOfSystem(subStringsList);
+            
             generalControls.VerifyClearAllButton();
         }
 
@@ -55,9 +67,10 @@ namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.MachineSettingsPan
         {
             ReturnLoggerSession(false).Debug(testName);
 
-            var ms = new MachineSettingsMethods(window);
+            var machineSettings = new MachineSettingsMethods(window);
             var generalControls = new GeneralControlsMethods(window);
-            ms.VerifyOccupiedResourcesOfSystem();
+
+            machineSettings.VerifyOccupiedResourcesOfSystem();
             generalControls.VerifyClearAllButton();
         }
 
@@ -73,9 +86,10 @@ namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.MachineSettingsPan
         {
             ReturnLoggerSession(false).Debug(testName);
 
-            var ms = new MachineSettingsMethods(window);
+            var machineSettings = new MachineSettingsMethods(window);
             var generalControls = new GeneralControlsMethods(window);
-            ms.VerifyFreeSpaceOfSystem();
+
+            machineSettings.VerifyFreeSpaceOfSystem();
             generalControls.VerifyClearAllButton();
         }
 

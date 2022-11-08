@@ -4,7 +4,7 @@ using static PowerShellScriptsAppAutomation.Environment.Logger.LoggerUtils;
 using static PowerShellScriptsAppAutomation.Environment.ScreenshotVideoCapture.ScreenshotCapture;
 using static PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation.User32SwitchToWindow;
 
-namespace PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation
+namespace PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation.Application
 {
     /// <summary>
     /// Get the MainWindow element (parent of the application)
