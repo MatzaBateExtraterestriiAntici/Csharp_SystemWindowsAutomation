@@ -156,7 +156,7 @@
     <value>//*[@id='MainWindow']</value>
   </data>
   <data name="_PathOfTheExeFile" xml:space="preserve">
-    <value>C:\cSharpTests\PowerShellScriptsApp\PowerShellScriptsApp\bin\Debug\</value>
+    <value>C:\Program Files\AdrianDTesting\</value>
     <comment>Path of the .exe file to be started.</comment>
   </data>
   <data name="_TimeToWaitLong" xml:space="preserve">

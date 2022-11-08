@@ -3,7 +3,7 @@ using System.Windows.Automation;
 using static PowerShellScriptsAppAutomation.Environment.Logger.LoggerUtils;
 using static PowerShellScriptsAppAutomation.Environment.Logger.LoggerUtilsOthers;
 using static PowerShellScriptsAppAutomation.Environment.ScreenshotVideoCapture.VideoCapture;
-using static PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation.StartApplication;
+using static PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation.Application.StartApplication;
 using static PowerShellScriptsAppAutomation.Environment.SystemWindowsAutomation.Application.CloseApplication;
 
 namespace PowerShellScriptsAppAutomation.PowerShellScriptsApp.UsersPanel

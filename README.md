@@ -4,7 +4,7 @@
 
 ### Details
 
-Test automation project using only System.Windows.Automation.
+Test automation project using only System.Windows.Automation and SpecFlow.
 
 ### Requirements
 
@@ -30,6 +30,8 @@ The project uses the following dependencies:
 * NLog (5.0.5)
 * NUnit (3.12.0)
 * NUnit3TestAdaptor (3.16.1)
+* SpecFlow.NUnit (3.7.38)
+* SpecFlow.Tools.MsBuild.Generation (3.7.38)
 * System.Management (6.0.0)
 
 ```bash
@@ -37,5 +39,5 @@ The project uses the following dependencies:
 ```
 
 ### Other information
-Targets the application:  (created for testing purposes).
-ffmpeg.exe placed in a specific folder - see the Config.resx file for the path (VideoCaptureExeApplicationPath)."
+> Targets the application: [PowerShellScriptsApp](https://github.com/MatzaBateExtraterestriiAntici/Csharp_Windows_Forms_App) (created for testing purposes).
+> ffmpeg.exe placed in a specific folder - see the Config.resx file for the path (VideoCaptureExeApplicationPath).
